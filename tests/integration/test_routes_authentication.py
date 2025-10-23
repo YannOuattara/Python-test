@@ -107,3 +107,48 @@ class TestPointsRoute:
         """Test que la page des points est accessible sans connexion"""
         response = client.get('/points')
         assert response.status_code == 200
+    
+    def test_points_accessible_with_login(self, client, mock_data_files):
+        """Test que la page des points est accessible après connexion"""
+        # Connexion d'abord
+        client.post('/showSummary', data={'email': 'john@simplylift.co'})
+        
+        # Accès à la page des points
+        response = client.get('/points')
+        assert response.status_code == 200
+        assert b'club' in response.data.lower() or b'points' in response.data.lower()
+
+
+@pytest.mark.integration
+class TestAllRoutesAccessibility:
+    """Tests d'accessibilité de toutes les routes"""
+    
+    def test_all_get_routes_respond(self, client, mock_data_files):
+        """Test que toutes les routes GET répondent"""
+        routes = [
+            '/',
+            '/points',
+            '/welcome',
+            '/dashboard',
+            '/logout'
+        ]
+        
+        for route in routes:
+            response = client.get(route)
+            assert response.status_code in [200, 302], f"Route {route} failed"
+    
+    def test_authenticated_routes(self, client, mock_data_files):
+        """Test des routes après authentification"""
+        # Connexion
+        client.post('/showSummary', data={'email': 'john@simplylift.co'})
+        
+        # Test routes accessibles après connexion
+        routes = [
+            '/welcome',
+            '/points',
+            '/dashboard'
+        ]
+        
+        for route in routes:
+            response = client.get(route)
+            assert response.status_code == 200, f"Route {route} failed after login"
