@@ -8,47 +8,61 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}" />
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Welcome to the GUDLFT Registration Portal!</h1>
-        </header>
-
-        <main>
-            <p>Please enter your secretary email to continue:</p>
-
-            {% with messages = get_flashed_messages() %}
-                {% if messages %}
-                    <div class="alert alert-error">
-                        <ul>
-                            {% for message in messages %}
-                                <li>{{ message }}</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                {% endif %}
-            {% endwith %}
-
-            <form id="emailForm" action="{{ url_for('showSummary') }}" method="post">
-                <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input
-                        type="email"
-                        name="email"
-                        id="email"
-                        placeholder="secretary@club.com"
-                        required
-                    />
-                </div>
-                <button type="submit" class="btn btn-primary">Enter</button>
-            </form>
-
-            <!-- Bouton vers la page des points -->
-            <div style="margin-top: 20px; text-align: center; display: flex; justify-content: center;">
-                <a href="{{ url_for('showPoints') }}" class="btn">View Club Points</a>
+    <!-- Hero Section (with side-by-side login card) -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Welcome to the GUDLFT Registration Portal</h1>
+                <p class="hero-subtitle">Manage competitions and club points with ease</p>
+                <p class="hero-description">Enter your secretary email to access your dashboard, book competition places, and keep track of your club performance.</p>
             </div>
-        </main>
-    </div>
 
-    
+            <!-- Main Content sits next to hero text -->
+            <section class="main-content">
+                <div class="container">
+                    <div class="login-card">
+                        <div class="card-header">
+                            <h2>Sign in</h2>
+                            <p>Please enter your secretary email to continue</p>
+                        </div>
+
+                        {% with messages = get_flashed_messages() %}
+                            {% if messages %}
+                                <div class="alert alert-error">
+                                    <ul>
+                                        {% for message in messages %}
+                                            <li>{{ message }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        {% endwith %}
+
+                        <form id="emailForm" class="login-form" action="{{ url_for('showSummary') }}" method="post">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    id="email"
+                                    placeholder="secretary@club.com"
+                                    required
+                                />
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enter</button>
+                        </form>
+
+                        <div class="card-footer">
+                            <div class="divider"><span>or</span></div>
+                            <a href="{{ url_for('showPoints') }}" class="btn btn-secondary">View Club Points</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- JS spécifique à cette page -->
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
 </body>
 </html>

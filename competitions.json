@@ -1,54 +1,110 @@
 {
     "competitions": [
         {
-            "name": "Spring Festival",
-            "date": "2020-03-27 10:00:00",
-            "numberOfPlaces": "3"
+            "name": "Global Open 2025",
+            "date": "2025-11-15 09:00:00",
+            "numberOfPlaces": "18",
+            "is_past": false,
+            "bookings": {
+                "iron temple": 12
+            }
         },
         {
-            "name": "Fall Classic",
-            "date": "2020-10-22 13:30:00",
-            "numberOfPlaces": "12"
+            "name": "Winter Nationals 2025",
+            "date": "2025-12-12 14:30:00",
+            "numberOfPlaces": "9",
+            "is_past": false,
+            "bookings": {
+                "simply lift": 5,
+                "iron temple": 4
+            }
+        },
+        {
+            "name": "Spring Invitational 2026",
+            "date": "2026-03-21 10:00:00",
+            "numberOfPlaces": "20",
+            "is_past": false
+        },
+        {
+            "name": "Summer Games 2026",
+            "date": "2026-07-05 08:00:00",
+            "numberOfPlaces": "25",
+            "is_past": false
+        },
+        {
+            "name": "Autumn Classic 2026",
+            "date": "2026-10-10 13:00:00",
+            "numberOfPlaces": "16",
+            "is_past": false
+        },
+        {
+            "name": "Spring Festival",
+            "date": "2020-03-27 10:00:00",
+            "numberOfPlaces": "3",
+            "is_past": true
         },
         {
             "name": "Summer Championship",
             "date": "2020-06-15 09:00:00",
-            "numberOfPlaces": "12"
+            "numberOfPlaces": "12",
+            "is_past": true
+        },
+        {
+            "name": "Fall Classic",
+            "date": "2020-10-22 13:30:00",
+            "numberOfPlaces": "12",
+            "is_past": true
         },
         {
             "name": "Winter Cup",
             "date": "2020-12-10 14:00:00",
-            "numberOfPlaces": "13"
+            "numberOfPlaces": "3",
+            "bookings": {
+                "Fitness First": 5
+            },
+            "is_past": true
         },
         {
             "name": "New Year Challenge",
             "date": "2021-01-08 11:00:00",
-            "numberOfPlaces": "18"
+            "numberOfPlaces": "6",
+            "is_past": true
         },
         {
             "name": "Easter Open",
             "date": "2021-04-05 10:30:00",
-            "numberOfPlaces": "22"
+            "numberOfPlaces": "7",
+            "is_past": true
         },
         {
             "name": "Midsummer Tournament",
             "date": "2021-07-20 08:30:00",
-            "numberOfPlaces": "28"
+            "numberOfPlaces": "4",
+            "bookings": {
+                "elite fitness": 11
+            },
+            "is_past": true
         },
         {
             "name": "Autumn Masters",
             "date": "2021-09-18 12:00:00",
-            "numberOfPlaces": "15"
+            "numberOfPlaces": "5",
+            "bookings": {
+                "Fitness First": 10
+            },
+            "is_past": true
         },
         {
             "name": "Halloween Sprint",
             "date": "2021-10-31 16:00:00",
-            "numberOfPlaces": "12"
+            "numberOfPlaces": "12",
+            "is_past": true
         },
         {
             "name": "Christmas Finale",
             "date": "2021-12-23 10:00:00",
-            "numberOfPlaces": "24"
+            "numberOfPlaces": "24",
+            "is_past": true
         }
     ]
 }

@@ -30,7 +30,11 @@
             </table>
 
             <br>
-            <a href="{{ url_for('index') }}" class="btn">Retour à l'accueil</a>
+            {% if logged_in %}
+                <a href="{{ url_for('welcome') }}" class="btn">Retour à l'accueil</a>
+            {% else %}
+                <a href="{{ url_for('index') }}" class="btn">Retour à l'accueil</a>
+            {% endif %}
         </main>
     </div>
 </body>

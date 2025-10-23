@@ -8,11 +8,15 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f0f4f8;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: #2c3e50;
     line-height: 1.6;
     padding: 20px;
+    animation: gradientShift 25s ease infinite;
 }
+
+
+
 
 .container {
     max-width: 700px;
@@ -21,6 +25,18 @@ body {
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    animation: slideInUp 0.8s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 header h1 {
@@ -52,8 +68,26 @@ header h1 {
     background-color: #f2f2f2;
 }
 
+.points-table tr {
+    transition: all 0.3s ease;
+    animation: fadeInRow 0.6s ease-out;
+}
+
 .points-table tr:hover {
     background-color: #e1f5fe;
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .btn {
@@ -67,9 +101,34 @@ header h1 {
     font-weight: 600;
     text-align: center;
     text-decoration: none;
-    transition: background-color 0.3s;
+    transition: all 0.3s ease;
+    animation: buttonPulse 2s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
 }
 
 .btn:hover {
     background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+@keyframes buttonPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
 }

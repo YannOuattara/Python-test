@@ -70,11 +70,53 @@ Merci !
 
 5. Testing
 
-    You are free to use whatever testing framework you like-the main thing is that you can show what tests you are using.
+    **✅ Suite de tests complète implémentée avec pytest!**
 
-    We also like to show how well we're testing, so there's a module called 
-    [coverage](https://coverage.readthedocs.io/en/coverage-5.1/) you should add to your project.
-   
+    ### Tests disponibles
+    - **90+ tests** couvrant toutes les fonctionnalités
+    - **Tests unitaires** (functions helpers, data operations)
+    - **Tests d'intégration** (routes Flask, authentification, réservations)
+    - **Tests fonctionnels** (parcours utilisateur complets)
+    - **Tests de performance** (Locust - Phase 2)
+
+    ### Lancer les tests
+
+    ```powershell
+    # Installation des dépendances de test
+    pip install -r requirements.txt
+
+    # Lancer tous les tests avec couverture
+    pytest --cov=server --cov-report=html
+
+    # Ou utiliser le script de validation
+    .\run_tests.ps1
+    ```
+
+    ### Documentation des tests
+    - **Démarrage rapide**: `QUICK_START_TESTS.md`
+    - **Documentation complète**: `tests/README.md`
+    - **Plan de test détaillé**: `PLAN_DE_TEST.md`
+
+    ### Objectifs de couverture
+    - ✅ **≥ 60% de couverture** (configuré dans pytest.ini)
+    - ✅ **Ratio 2:1** tests unitaires vs intégration/fonctionnels
+    - ✅ Rapport HTML dans `htmlcov/index.html`
+
+    ### Tests de performance (Phase 2)
+    ```powershell
+    # Terminal 1: Démarrer le serveur
+    python server.py
+
+    # Terminal 2: Lancer Locust
+    locust -f tests/performance/locustfile.py --host=http://localhost:5000
+    # Ouvrir http://localhost:8089
+    ```
+
+    **Critères Phase 2:**
+    - Liste compétitions: < 5 secondes
+    - Mise à jour points: < 2 secondes
+    - 6 utilisateurs simultanés minimum
+
  6. Flake8 Report 
     
 

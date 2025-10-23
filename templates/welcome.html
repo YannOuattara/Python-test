@@ -35,7 +35,9 @@
                     <h3>{{ comp['name'] }}</h3>
                     <p><strong>Date:</strong> {{ comp['date'] }}</p>
                     <p><strong>Number of Places:</strong> {{ comp['numberOfPlaces'] }}</p>
-                    {% if comp['numberOfPlaces']|int > 0 %}
+                    {% if comp.get('is_past') %}
+                        <button class="btn" disabled>Event passed</button>
+                    {% elif comp['numberOfPlaces']|int > 0 %}
                         <a href="{{ url_for('book', competition=comp['name'], club=club['name']) }}" class="btn">Book Places</a>
                     {% endif %}
                     <hr />
